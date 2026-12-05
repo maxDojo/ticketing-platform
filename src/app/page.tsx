@@ -29,7 +29,8 @@ export default async function Home() {
             event tickets from your first click to the entrance.
           </p>
           <p className="mt-8 text-sm text-[var(--muted)]">
-            Ticket sales are not open yet. Check back for our first event.
+            Ticket sales are not open yet. We’re preparing a simpler way to buy
+            tickets and manage events.
           </p>
         </section>
         <aside

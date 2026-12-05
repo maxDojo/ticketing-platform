@@ -2,36 +2,49 @@
 
 ## 1. Product Overview
 
-**TicketSquare** is an event ticketing platform being built initially for a real event organized by one of the founders/business partners.
+**TicketSquare** is a reusable, mobile-first event ticketing product for organizers,
+attendees and event staff. The public brand/domain remains **TicketSquare.ng**.
 
-The public brand/domain is:
+### Direction update — 2026-12-05
 
-**TicketSquare.ng**
+The originally intended pilot event has passed. Delivery is no longer tied to that
+event, a founder's event, or a successful pilot as a prerequisite for serving other
+organizers. The goal is now:
 
-The immediate goal is not to reproduce Tix, Ticketmaster, or another large ticketing platform.
+> Build a reliable ticketing product that organizers can reuse across events, from
+> event setup and purchase through ticket delivery, admission and reconciliation.
 
-The first goal is:
+General-purpose describes reuse across organizers and events. It does not silently
+add every ticketing format, public organizer signup, organization teams, marketplace
+discovery, live money handling or automated payouts to the current release.
 
-> Build a ticketing system reliable enough for us to confidently use for our own event instead of using an external ticketing provider.
+The initial reusable release should be:
 
-If the first event goes well, TicketSquare should be capable of evolving into a reusable ticketing platform for other organizers.
+- Focused on the common event-to-admission lifecycle
+- Secure and reliable for customers, organizers and event staff
+- Small enough to validate in complete, reviewable increments
+- Configurable per event rather than tailored to a particular event or date
+- Designed to grow from explicit product decisions, not speculative infrastructure
 
-The first version should therefore be:
+Current implementation already has organizer-owned events and event-scoped staff.
+It remains test-only: broadening the product direction does not enable live payments
+or establish production readiness. See [the current product description](docs/product-overview.md)
+for implemented capabilities, limitations and open planning decisions.
 
-- Small enough to build and test quickly
-- Reliable enough for real customers and real money
-- Designed cleanly enough to expand later
-- Focused on the requirements of the first event
-- Free from unnecessary features that do not contribute to running that event successfully
+This document is a product specification, not a completion checklist. Existing
+accepted choices remain: guest checkout, Paystack, platform-absorbed processing fees
+by default, separate arrival for group members, organizer-configurable reservation
+duration, and security as a release requirement. Promo codes and complimentary
+issuance remain deferred. Promoter attribution requires an explicit scope decision.
 
 The system should prioritize:
 
 1. Successful ticket purchases
 2. Correct payment handling
-3. Reliable ticket issuance
+3. Reliable ticket issuance and delivery
 4. Reliable QR validation and check-in
 5. Useful organizer visibility
-6. Good event-day operations
+6. Repeatable event-day operations
 7. Recoverability when something goes wrong
 
 ---
@@ -106,7 +119,10 @@ Attendees should not be forced to create an account for V1 unless there is a com
 
 ## 3.2 Organizer
 
-For the first event, the organizer is our own team.
+Organizers may be our own team or other event operators. Current accounts are
+provisioned by the maintainer; self-service onboarding is an open product decision.
+Each organizer can manage multiple owned events. Shared organization ownership and
+team roles require a separate design decision.
 
 The organizer should be able to:
 
@@ -988,7 +1004,7 @@ V1 does not necessarily need full offline synchronization because that introduce
 
 However, avoid architecture decisions that would make offline support unnecessarily difficult later.
 
-For the first event:
+For every event using the product:
 
 - Test venue connectivity beforehand
 - Have more than one network option where practical
@@ -1752,7 +1768,8 @@ If a single full-stack application is simpler and suits the chosen framework, pr
 
 # 15. V1 Explicit Non-Goals
 
-Do **not** allow these features to delay the first event:
+These features are outside the initial reusable release unless explicitly selected
+during product planning:
 
 - Native iOS app
 - Native Android app
@@ -1778,13 +1795,15 @@ Do **not** allow these features to delay the first event:
 - Recommendation feeds
 - Social features
 
-These belong to later phases unless the requirements of the real event materially change.
+These are expansion options, not automatic requirements of becoming a general-purpose
+product. Revisit them when supported by chosen users and operating needs.
 
 ---
 
-# 16. Phase 1 — Run Our Own Event
+# 16. Phase 1 — Reusable Core Ticketing Product
 
-The first release should reliably support:
+The initial reusable release should support the following across organizer-owned
+events. This is target scope, not a claim that every item is implemented:
 
 ```text
 Event setup
@@ -1806,8 +1825,6 @@ QR scanning
 Manual attendee lookup
 Manual check-in
 Multiple scanners
-Promoter attribution
-Promo codes
 Refund/cancellation handling
 CSV exports
 Basic accounting/reporting
@@ -1831,13 +1848,15 @@ Success means:
 
 ---
 
-# 17. Phase 2 — Reusable Organizer Platform
+# 17. Phase 2 — Organizer Platform Expansion
 
-Once the first event has proven the core product, TicketSquare can begin supporting external organizers.
+The reusable core is the immediate target; it is not conditional on a founder pilot.
+The capabilities below are expansion candidates. Decide the onboarding, team and
+money-flow models before promoting them into implementation scope.
 
 ## 17.1 Organizations
 
-Introduce concepts such as:
+If shared organization ownership is selected, introduce concepts such as:
 
 ```text
 Organization
@@ -1877,7 +1896,9 @@ manage payouts
 
 ## 17.3 Platform Fees
 
-Introduce TicketSquare service fees.
+Decide whether to introduce TicketSquare service fees. No platform pricing model
+is approved by this direction change; Paystack processing fees remain absorbed by
+the platform by default under the existing decision.
 
 Possible configuration:
 
@@ -1907,7 +1928,8 @@ PayoutReport
 
 This area should receive significant accounting, compliance, and operational scrutiny.
 
-Do not casually build payout logic based only on the requirements of the first event.
+Do not accept live funds for external organizers until the money-flow, settlement,
+refund responsibility and payout model have been explicitly decided and reviewed.
 
 ---
 
@@ -1925,7 +1947,8 @@ Commission calculations
 Promoter payouts
 ```
 
-The V1 promoter attribution model should make this expansion possible without requiring the entire system to be rewritten.
+Basic promoter attribution is not implemented. Decide whether it belongs in the
+initial reusable release before designing expanded commission or payout features.
 
 ---
 
@@ -2184,7 +2207,7 @@ Two people being admitted with the same ticket cannot.
 
 When implementing TicketSquare:
 
-1. Treat Phase 1 as the immediate target.
+1. Treat the reusable core product in Phase 1 as the immediate target; the original pilot is no longer a release dependency.
 2. Do not implement future phases prematurely.
 3. Prefer a modular monolith.
 4. Keep architecture extensible without predicting every future requirement.
@@ -2210,7 +2233,7 @@ When implementing TicketSquare:
 Before implementing a substantial feature, ask:
 
 ```text
-Does this help us successfully run the first event?
+Does this improve the reusable purchase-to-admission lifecycle for our chosen organizers and attendees?
 ```
 
 If the answer is no, it likely belongs in a later phase.
@@ -2451,7 +2474,8 @@ Future requirements in this document exist to provide architectural context.
 
 They are **not** instructions to implement those features now.
 
-Knowing that TicketSquare may eventually support multiple organizations does not mean V1 needs:
+Reusable organizer-owned events do not automatically require a complex organization
+model. The initial release does not need speculative abstractions such as:
 
 ```text
 OrganizationServiceFactory
@@ -2589,9 +2613,10 @@ Do not prioritize visual polish over completing the payment-to-ticket-to-check-i
 
 ---
 
-# 30. Definition of Done for the First Event
+# 30. Definition of Done for the Initial Reusable Release
 
-Before TicketSquare is trusted for the real event, repeatedly test this full flow:
+Before TicketSquare is trusted for live sales, repeatedly test this full flow across
+multiple events and organizer accounts, including ownership isolation:
 
 ```text
 Create an event
@@ -2641,7 +2666,8 @@ See correct revenue
 Export attendee/check-in data
 ```
 
-Also test failure and edge cases:
+Also test failure and edge cases. Promo-related cases apply when that deferred
+feature is selected and implemented:
 
 ```text
 Failed payment
@@ -2672,26 +2698,19 @@ The system is ready when these scenarios have predictable outcomes and operation
 
 ---
 
-# 31. First Instruction to Codex
+# 31. Resuming Work on This Existing Product
 
-When starting this project, do **not** immediately implement the entire V1 specification.
+Do not restart the foundation or implement the whole specification at once.
 
-Begin by:
+When resuming work:
 
-1. Read this entire document.
-2. Inspect the repository.
-3. Propose the initial technology stack if not already decided.
-4. Propose the repository structure.
-5. Identify the key architectural decisions for V1.
-6. Create the project foundation.
-7. Configure formatting, linting, type checking, and automated tests.
-8. Configure environment handling.
-9. Create/update the README with development instructions.
-10. Propose the initial database/domain model.
-11. Explain the initial inventory strategy.
-12. Explain the planned payment-confirmation/idempotency strategy.
-
-Then stop at the first review checkpoint before implementing the remaining V1 features.
+1. Read the direction update and current product description.
+2. Inspect the current repository and accepted decisions.
+3. Distinguish implemented behavior, production-readiness work and optional expansion.
+4. Agree material onboarding, ownership, financial and scope decisions before coding them.
+5. Work on a new branch and deliver the smallest coherent change through a reviewed PR.
+6. Run new or modified tests locally; rely on CI for the full regression suite unless investigating failures.
+7. Update the product description when behavior or scope changes.
 
 The guiding rule is:
 
