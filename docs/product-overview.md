@@ -220,10 +220,14 @@ external alerts and missing-run detection are not deployed by that command.
 schema-protection comparisons, and encrypted ticket recovery in disposable databases.
 It is not production backup storage, point-in-time recovery or a hosted recovery test.
 
-At the last completed checkpoint, CI passed 181 tests plus the restore drill, build
-and dependency audit. That is historical evidence, not a fresh security assessment.
-The documented development-dependency exception expired on 2026-10-20 and needs a
-fresh review. No exception should be extended merely to make CI green.
+The completed October checkpoint passed 181 tests plus the restore drill, build
+and dependency audit. Fresh CI on 2026-12-05 passed the functional checks and build,
+but the production dependency audit failed with findings including critical severity.
+See [the CI audit result](https://github.com/maxDojo/ticketing-platform/actions/runs/47548599834).
+These are reported dependency vulnerabilities; application-specific exploitability
+has not been assessed in this product review. Dependency remediation is now an
+explicit release and merge blocker. The old development-only exception expired on
+2026-10-20; extending it would not resolve these production audit findings.
 
 Outstanding release work includes live payment review, real email, HTTPS hosting,
 trusted proxy/abuse controls, managed secrets/backups, verified account recovery,
