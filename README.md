@@ -1,6 +1,10 @@
 # TicketSquare
 
-Mobile-first event ticketing for TicketSquare.ng. Organizer MFA, events, inventory reservations, test Paystack payments, individual QR admissions and private ticket recovery are available. Email delivery currently produces local previews only.
+Reusable, mobile-first event ticketing for organizers and attendees under the TicketSquare.ng brand. Organizer MFA, events, inventory reservations, test Paystack payments, individual QR admissions and private ticket recovery are available. Email delivery currently produces local previews only.
+
+The original pilot event has passed; the product now targets repeatable use across
+organizers and events. Read the [current product description and planning decisions](docs/product-overview.md)
+for implemented behavior, remaining launch requirements and optional expansion.
 
 ## Requirements and local setup
 
