@@ -1,6 +1,6 @@
 # TicketSquare: current product and direction
 
-Reviewed against the repository on 2026-12-05. This is a description of implemented
+Reviewed against the repository and accepted decisions through 2026-12-06. This is a description of implemented
 behavior and open decisions, not a promise that the platform is production-ready.
 The [project context](../TicketSquare%20%E2%80%94%20PROJECT_CONTEXT.md) contains the broader
 specification; its future features should not be mistaken for completed work.
@@ -220,14 +220,11 @@ external alerts and missing-run detection are not deployed by that command.
 schema-protection comparisons, and encrypted ticket recovery in disposable databases.
 It is not production backup storage, point-in-time recovery or a hosted recovery test.
 
-The completed October checkpoint passed 181 tests plus the restore drill, build
-and dependency audit. Fresh CI on 2026-12-05 passed the functional checks and build,
-but the production dependency audit failed with findings including critical severity.
-See [the CI audit result](https://github.com/maxDojo/ticketing-platform/actions/runs/47548599834).
-These are reported dependency vulnerabilities; application-specific exploitability
-has not been assessed in this product review. Dependency remediation is now an
-explicit release and merge blocker. The old development-only exception expired on
-2026-10-20; extending it would not resolve these production audit findings.
+The December audit findings were remediated in [PR #20](https://github.com/maxDojo/ticketing-platform/pull/20),
+now merged. Both CI runs passed 193 tests, the restore drill, production build and
+production/full dependency audits without exclusions. The expired development-only
+exception was removed. See [dependency remediation](security.md) for versions and
+scope. This is point-in-time validation, not a guarantee against future vulnerabilities.
 
 Outstanding release work includes live payment review, real email, HTTPS hosting,
 trusted proxy/abuse controls, managed secrets/backups, verified account recovery,
@@ -236,21 +233,24 @@ rehearsals, and production security review. No production deployment is claimed 
 
 ## Decisions for the next product plan
 
-These are choices to make, not features automatically authorized by the direction change.
+The [2026-12-06 checkpoint](product-decisions.md) accepts public organizer signup
+with manual verification, individual accounts initially with a migration path to
+teams, and a flat per-ticket fee plus a percentage of ticket value. These remain
+planned behavior; they have not been implemented. The remaining choices are below.
 
-| Decision                           | Current baseline                                                   | What needs choosing                                                                   |
-| ---------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Initial customers and event types  | General-admission categories and group packages                    | Which organizers and event formats the reusable release should serve first            |
-| Organizer onboarding               | Maintainer-provisioned accounts                                    | Invite-only, managed onboarding or public signup with verification                    |
-| Ownership and teams                | One owner per event; event-scoped gate staff                       | Shared organizations, invitations, finance/editor roles and ownership transfer        |
-| Money flow                         | One test Paystack configuration                                    | Who receives funds, how organizers are settled, and who bears refunds/disputes        |
-| Pricing                            | No platform commission system; processing fees absorbed by default | Subscription, transaction fees, managed-service pricing or another approved model     |
-| Buyer journey                      | Direct event links and guest checkout                              | Whether discovery, buyer accounts, attendee names or custom registration are required |
-| Ticket artifact and communications | Wallet, QR PNGs and local previews                                 | Full printable ticket design, email content, reminders and cancellation notices       |
-| Gate policies                      | Online single-use admission                                        | Entry windows, re-entry, fallback procedure and supported devices                     |
-| Discounts and free admission       | Promo codes/complimentary issuance deferred                        | Whether to include free registration, guest lists or promotions in the next release   |
-| Promoters                          | Not implemented                                                    | Whether attribution belongs in the initial reusable product or a later release        |
-| Launch operations                  | Local/test tooling and CI                                          | Hosting, support ownership, recovery targets and staged rollout criteria              |
+| Decision                           | Current baseline                                                   | What needs choosing                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Initial customers and event types  | General-admission categories and group packages                    | Which organizers and event formats the reusable release should serve first               |
+| Organizer onboarding               | Maintainer-provisioned accounts                                    | Verification evidence, reviewer workflow and permissions before approval                 |
+| Ownership and teams                | One owner per event; event-scoped gate staff                       | Future team migration and ownership/history preservation; individual accounts first      |
+| Money flow                         | One test Paystack configuration                                    | Who receives funds, how organizers are settled, and who bears refunds/disputes           |
+| Pricing                            | No platform commission system; processing fees absorbed by default | Flat/percentage amounts, fee bearer, package-versus-admission basis and refund treatment |
+| Buyer journey                      | Direct event links and guest checkout                              | Whether discovery, buyer accounts, attendee names or custom registration are required    |
+| Ticket artifact and communications | Wallet, QR PNGs and local previews                                 | Full printable ticket design, email content, reminders and cancellation notices          |
+| Gate policies                      | Online single-use admission                                        | Entry windows, re-entry, fallback procedure and supported devices                        |
+| Discounts and free admission       | Promo codes/complimentary issuance deferred                        | Whether to include free registration, guest lists or promotions in the next release      |
+| Promoters                          | Not implemented                                                    | Whether attribution belongs in the initial reusable product or a later release           |
+| Launch operations                  | Local/test tooling and CI                                          | Hosting, support ownership, recovery targets and staged rollout criteria                 |
 
 Preserve the existing security and financial invariants while refining these choices.
 A change in positioning should not trigger a rewrite of working inventory, payment

@@ -120,7 +120,8 @@ Attendees should not be forced to create an account for V1 unless there is a com
 ## 3.2 Organizer
 
 Organizers may be our own team or other event operators. Current accounts are
-provisioned by the maintainer; self-service onboarding is an open product decision.
+provisioned by the maintainer; public signup with manual verification is the accepted next direction,
+not implemented behavior. See [the product checkpoint](docs/product-decisions.md).
 Each organizer can manage multiple owned events. Shared organization ownership and
 team roles require a separate design decision.
 
@@ -1896,9 +1897,10 @@ manage payouts
 
 ## 17.3 Platform Fees
 
-Decide whether to introduce TicketSquare service fees. No platform pricing model
-is approved by this direction change; Paystack processing fees remain absorbed by
-the platform by default under the existing decision.
+The accepted pricing direction is a flat per-ticket fee plus a percentage of ticket
+value. Exact amounts, fee bearer, group-package basis and refund treatment require
+review before implementation. Paystack processing fees remain absorbed by the
+platform by default and are distinct from TicketSquare's platform charge.
 
 Possible configuration:
 
