@@ -6,6 +6,10 @@ The original pilot event has passed; the product now targets repeatable use acro
 organizers and events. Read the [current product description and planning decisions](docs/product-overview.md)
 for implemented behavior, remaining launch requirements and optional expansion.
 
+See the [accepted product decisions](docs/product-decisions.md) for the signup,
+organizer-account and pricing direction agreed on 2026-12-06. These are planning
+decisions; signup and fee collection have not changed in this checkpoint.
+
 ## Requirements and local setup
 
 - Node.js 22.19 or later in the 22.x line (`nvm use` with nvm installed).

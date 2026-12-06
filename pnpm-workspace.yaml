@@ -8,3 +8,7 @@ engineStrict: true
 # Keep the loader on a patched version until upstream removes that dependency.
 overrides:
   "@esbuild-kit/core-utils>esbuild": "0.25.12"
+  # Keep auto-resolved test peers and nested validators on patched compatible releases.
+  "vite@>=8.3.0 <8.3.3": "8.3.3"
+  "zod@>=4.0.0 <4.6.6": "4.6.7"
+  "cross-spawn@>=7.0.0 <7.1.1": "7.1.1"
