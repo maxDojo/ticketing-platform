@@ -2,6 +2,8 @@ import { betterAuth } from "better-auth";
 import { twoFactor } from "better-auth/plugins";
 import { createAuthMiddleware } from "better-auth/api";
 import type { Pool } from "pg";
+import { localSignupEnabled } from "../onboarding/input";
+import { verificationPreview } from "../onboarding/mail";
 
 export function createAuth(pool: Pool, baseURL: string, secret: string) {
   return betterAuth({
@@ -15,10 +17,21 @@ export function createAuth(pool: Pool, baseURL: string, secret: string) {
     verification: { modelName: "auth_verification" },
     emailAndPassword: {
       enabled: true,
-      disableSignUp: true,
+      disableSignUp: !localSignupEnabled(baseURL),
+      requireEmailVerification: true,
+      autoSignIn: false,
       minPasswordLength: 14,
       maxPasswordLength: 128,
       revokeSessionsOnPasswordReset: true,
+    },
+    emailVerification: {
+      sendOnSignUp: true,
+      sendOnSignIn: false,
+      autoSignInAfterVerification: false,
+      expiresIn: 60 * 60,
+      sendVerificationEmail: async ({ user, token }) => {
+        await verificationPreview(pool, baseURL, user, token);
+      },
     },
     session: {
       modelName: "auth_session",

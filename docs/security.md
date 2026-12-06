@@ -28,7 +28,8 @@ implemented foundation from controls still required before customer use.
 | Data loss                       | Managed encrypted backups, separate privileges, verified restore drill, migration rollback/recovery plan                                 |
 | Supply-chain compromise         | Review dependency advisories and lifecycle scripts; pinned direct dependencies, lockfile, regular updates                                |
 
-Roles start with organizer and event-scoped check-in staff. No public admin signup.
+Roles start with approved organizers and event-scoped check-in staff. Public
+applications never directly grant administrator or organizer access.
 Do not implement a homemade authentication system. No API keys, payment credentials,
 PII, access URLs or session tokens may appear in NEXT_PUBLIC variables or analytics.
 
@@ -200,3 +201,22 @@ checking restored data, constraints, triggers and encrypted ticket recovery. It
 never backs up or restores the application database. Managed encrypted backups,
 point-in-time recovery, separate key retrieval, runtime grants and a hosted restore
 rehearsal remain launch gates; see [backup and recovery](backup-recovery.md).
+
+## Organizer onboarding
+
+Local individual signup separates email verification and per-session MFA from
+manual approval. The existing auth HTTP allowlist still blocks native public
+signup/verification routes; a bounded, same-origin, throttled adapter accepts only
+explicit fields and returns neutral signup/resend responses. Verification links
+use URL fragments and a deliberate POST; they never auto-sign in a visitor.
+
+Applicant identities and submitted evidence confer no event privileges. Runtime
+credentials can insert submissions but cannot edit evidence, grant organizer
+membership, write reviews or rewrite review history. Maintenance reviews serialize
+on the application, record reviewer/reason and database identity, and revoke all
+sessions. Privileged services continue checking active membership and MFA.
+
+Private local email previews are the only verification transport. Remote signup is
+closed until real mail, delivery reliability and deployment abuse/retention controls
+are reviewed. See [onboarding operations](organizer-onboarding.md) for suspension
+boundaries and the planned migration to organization ownership.

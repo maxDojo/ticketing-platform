@@ -1,8 +1,10 @@
 # Organizer access and event publishing
 
-Checkpoint 3 uses Better Auth with passwords and mandatory authenticator MFA.
-Public signup is disabled. Accounts are provisioned by the maintainer, and the web
-runtime cannot grant organizer privileges. Staff access comes with check-in later.
+Organizer accounts use Better Auth with passwords and mandatory authenticator MFA.
+Accounts can be provisioned by the maintainer or created through the new
+[local signup and manual review flow](organizer-onboarding.md). Remote signup stays
+closed until production email is available. The web runtime cannot grant organizer
+privileges. Staff accounts remain individually provisioned and event-scoped.
 
 ## Local setup
 
@@ -26,7 +28,8 @@ number of separate admissions. Reservation duration defaults to 10 minutes and
 supports 1–1,440 minutes. New checkout orders now capture this setting as their immutable hold duration.
 
 Draft previews require their owner's authenticated MFA session. Published events
-appear at `/events/<slug>`. Guests can reserve tickets; payments and issuance remain unavailable. Artwork is an optional HTTPS URL loaded by the visitor's browser;
+appear at `/events/<slug>`. Guests can reserve tickets and complete test-mode payments
+and issuance. Artwork is an optional HTTPS URL loaded by the visitor's browser;
 use a trusted host you control. No upload or server-side remote image fetch occurs.
 
 ## Sessions and recovery
