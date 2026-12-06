@@ -2,6 +2,10 @@
 
 Mobile-first event ticketing for TicketSquare.ng. Organizer MFA, events, inventory reservations, test Paystack payments, individual QR admissions and private ticket recovery are available. Email delivery currently produces local previews only.
 
+See the [accepted product decisions](docs/product-decisions.md) for the signup,
+organizer-account and pricing direction agreed on 2026-12-06. These are planning
+decisions; signup and fee collection have not changed in this checkpoint.
+
 ## Requirements and local setup
 
 - Node.js 22.19 or later in the 22.x line (`nvm use` with nvm installed).

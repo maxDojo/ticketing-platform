@@ -120,25 +120,35 @@ gates. See [payment setup](payments.md).
 - Test-account recovery verified. Public webhook delivery, worker supervision, incident
   alerts, retention, refund operations and production readiness remain launch gates.
 
-### Temporary dependency audit exception (review by 2026-10-20)
+### Dependency remediation — 2026-12-06
 
-The final audit reports GHSA-vfj7-8cjw-p6xm in `braces@3.0.3`, pulled by the
-Next.js ESLint plugin through fast-glob and micromatch. The registry currently
-reports 3.0.3 as latest and does not resolve the audit's recommended 3.0.4.
-The reviewed dependency path is development-only. The plugin calls fast-glob
-for a custom `settings.next.rootDir` pattern; our ESLint configuration does not
-set that option, and no buyer input reaches this lint configuration.
+The December review found 27 audit findings in the pinned dependency tree, including
+critical findings. Runtime packages are now pinned to Next.js / `@next/env` 16.4.5,
+Better Auth 1.7.29 and Zod 4.6.7. Next's ESLint configuration is aligned at 16.4.5;
+Vitest is 5.1.2. The lockfile refresh also updates affected lint dependencies,
+including TypeScript ESLint/minimatch and cross-spawn.
 
-`pnpm audit:deps` first runs the production audit with no exceptions, then the
-full audit with only this advisory excluded until 2026-10-20 (UTC). After that
-date the full audit runs without the exception automatically. Registry errors
-and every other advisory still fail the command. This is a temporary acceptance
-of the assessed development-tool exposure, not a patch to braces.
+Upstream patch references include the [Next.js security advisory](https://github.com/vercel/next.js/security/advisories/GHSA-mfr8-8qww-v76h)
+and [Better Auth security advisory](https://github.com/better-auth/better-auth/security/advisories/GHSA-965c-763c-88jm).
+An audit finding identifies an affected dependency version; it does not establish
+that this application's enabled features were exploitable or that a compromise occurred.
 
-Review this exception when changing the lint configuration or dependency path.
-Remove it as soon as a patched release is available; the project maintainer owns
-the review. Use `pnpm audit --audit-level=low` to see the unfiltered report.
-The separate source-map-js advisory was resolved by updating to 1.2.2.
+The Vite 8.3.x peer resolution, nested Zod 4.x validators and cross-spawn 7.x
+resolutions have narrow patched version overrides because the lockfile retained vulnerable copies after direct
+updates. Remove these overrides when normal resolution reliably chooses patched
+versions, and verify the complete dependency tree rather than only direct packages.
+The existing Drizzle loader esbuild override remains in place.
+
+`pnpm audit:deps` checks production dependencies and then the complete tree, without
+any advisory exclusions. The former braces exception, which expired on 2026-10-20,
+has been removed rather than extended. Findings, inconsistent counts, nonzero audit
+exits, registry errors and malformed/incomplete reports fail the check. New tests
+exercise those failure paths using synthetic CLI responses without registry access.
+
+A passing audit is a point-in-time dependency check, not a production security
+certification. Keep regular reviews and assess new advisories. ESLint 9's support
+status and the legacy Drizzle loader still require a planned tooling upgrade; neither
+is justification for suppressing security findings or incompatible peer requirements.
 
 ## Test ticket issuance review
 

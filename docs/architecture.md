@@ -59,8 +59,8 @@ https://www.postgresql.org/docs/current/ddl-constraints.html
 
 ## Tooling compatibility
 
-TypeScript is pinned to 6.0.3 because the installed TypeScript ESLint tooling does
-not yet support TypeScript 7. ESLint 9.39.5 is pinned because the React/import/a11y
+TypeScript remains pinned to 6.0.3; migration to TypeScript 7 is a separate tooling
+decision and is not required for the December dependency security fixes. ESLint 9.39.5 is pinned because the React/import/a11y
 plugins bundled with the current Next ESLint config do not support ESLint 10.
 ESLint 9 has a registry deprecation notice; it is development-only. Track migration
 to supported ESLint 10 plugins before launch. Never suppress peer errors or assume
@@ -79,3 +79,8 @@ Drizzle Kit 0.31.11 uses a legacy loader with an older esbuild dependency. A tar
 pnpm override pins that loader's esbuild to 0.25.12 to address GHSA-67mh-4wv8-2f99.
 Migration generation and real PostgreSQL migration tests verify compatibility. Remove
 the override when an upstream stable release removes the vulnerable dependency.
+
+The 2026-12-06 security checkpoint updates Next.js and its aligned packages to
+16.4.5, Better Auth to 1.7.29, Zod to 4.6.7 and Vitest to 5.1.2. Patched lint
+dependencies are captured in the lockfile. Narrow Vite, Zod and cross-spawn overrides cover
+auto-resolved peers/nested copies; see [dependency remediation](security.md).
