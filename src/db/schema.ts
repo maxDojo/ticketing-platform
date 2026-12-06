@@ -8,3 +8,4 @@ export * from "./schema/tickets";
 export * from "./schema/delivery";
 export * from "./schema/check-in";
 export * from "./schema/refunds";
+export * from "./schema/onboarding";

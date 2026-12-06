@@ -1,5 +1,8 @@
 import { connection } from "next/server";
 import { Brand } from "@/components/brand";
+import Link from "next/link";
+import { env } from "@/config/server";
+import { localSignupEnabled } from "@/modules/onboarding/input";
 export default async function Home() {
   // Nonces require request-time rendering so cached HTML cannot reuse a credential.
   await connection();
@@ -32,6 +35,13 @@ export default async function Home() {
             Ticket sales are not open yet. We’re preparing a simpler way to buy
             tickets and manage events.
           </p>
+          {localSignupEnabled(env.APP_URL) && (
+            <p className="mt-8">
+              <Link className="button" href="/organizers/signup">
+                Become an organizer
+              </Link>
+            </p>
+          )}
         </section>
         <aside
           aria-label="TicketSquare introduction"

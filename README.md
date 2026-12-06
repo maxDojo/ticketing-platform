@@ -7,8 +7,10 @@ organizers and events. Read the [current product description and planning decisi
 for implemented behavior, remaining launch requirements and optional expansion.
 
 See the [accepted product decisions](docs/product-decisions.md) for the signup,
-organizer-account and pricing direction agreed on 2026-12-06. These are planning
-decisions; signup and fee collection have not changed in this checkpoint.
+organizer-account and pricing direction. [Organizer signup and manual review](docs/organizer-onboarding.md)
+can now be tested locally with private verification-email previews. Remote signup
+remains closed until real email delivery is implemented. Platform fee collection
+remains planned work.
 
 ## Requirements and local setup
 

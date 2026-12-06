@@ -14,7 +14,9 @@ async function call(path: string, body: object) {
     throw new Error(
       response.status === 429
         ? "Too many attempts. Please wait 15 minutes."
-        : "Unable to verify. Check your details and try again.",
+        : data.code === "EMAIL_NOT_VERIFIED"
+          ? "Verify your email before signing in. You can request another link from the organizer signup page."
+          : "Unable to verify. Check your details and try again.",
     );
   return data;
 }
@@ -22,10 +24,12 @@ export function AuthForm({
   enrollment = false,
   enabled = false,
   staff = false,
+  applicant = false,
 }: {
   enrollment?: boolean;
   enabled?: boolean;
   staff?: boolean;
+  applicant?: boolean;
 }) {
   const router = useRouter();
   const [phase, setPhase] = useState(
@@ -64,7 +68,10 @@ export function AuthForm({
           backup ? "two-factor/verify-backup-code" : "two-factor/verify-totp",
           { code: data.get("code"), trustDevice: false },
         );
-        router.push(staff ? "/staff" : "/admin/events");
+        router.push(
+          staff ? "/staff" : applicant ? "/organizers/apply" : "/admin/events",
+        );
+        router.refresh();
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Please try again.");
@@ -85,7 +92,7 @@ export function AuthForm({
         {phase === "password"
           ? staff
             ? "Sign in with your assigned staff account."
-            : "Sign in to manage your events. Organizer accounts are invitation-only."
+            : "Sign in to manage your events or check your organizer application."
           : phase === "enroll"
             ? "An authenticator app is required before you can manage events."
             : "Enter your authenticator code to continue."}

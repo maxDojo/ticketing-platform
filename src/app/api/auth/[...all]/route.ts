@@ -5,7 +5,7 @@ import { getAuth } from "@/modules/auth/server";
 import { getPool } from "@/db/client";
 import { consumeLimit } from "@/modules/auth/throttle";
 import { checkOrigin, readJson, failure } from "@/modules/auth/http";
-import { requireStaffAccount } from "@/modules/checkin/http";
+import { requireSecurityAccount } from "@/modules/onboarding/http";
 const paths = new Set([
   "sign-in/email",
   "sign-out",
@@ -47,8 +47,9 @@ async function handle(request: Request) {
           { status: 429 },
         );
       if (path === "two-factor/enable") {
-        const actor = await requireStaffAccount(request.headers, true);
-        if (actor.twoFactorEnabled) await requireStaffAccount(request.headers);
+        const actor = await requireSecurityAccount(request.headers, true);
+        if (actor.twoFactorEnabled)
+          await requireSecurityAccount(request.headers);
       }
       if (
         [
@@ -57,7 +58,7 @@ async function handle(request: Request) {
           "revoke-other-sessions",
         ].includes(path)
       ) {
-        const actor = await requireStaffAccount(request.headers);
+        const actor = await requireSecurityAccount(request.headers);
         if (path === "change-password") {
           const parsed = z
             .object({

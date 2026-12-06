@@ -1,6 +1,6 @@
 # TicketSquare: current product and direction
 
-Reviewed against the repository and accepted decisions through 2026-12-06. This is a description of implemented
+Reviewed against the repository and accepted decisions through 2026-12-07. This is a description of implemented
 behavior and open decisions, not a promise that the platform is production-ready.
 The [project context](../TicketSquare%20%E2%80%94%20PROJECT_CONTEXT.md) contains the broader
 specification; its future features should not be mistaken for completed work.
@@ -20,24 +20,31 @@ online sales of general-admission categories and group packages for physical eve
 It has no reserved-seat maps, recurring-event series, subscriptions, virtual-event
 access, public discovery marketplace or multi-country settlement system.
 
-The present build is best described as a **maintainer-provisioned, multi-event
-ticketing application with organizer ownership and a test-mode payment lifecycle**.
+The present build is best described as a **multi-event ticketing application with
+manual organizer approval and a test-mode payment lifecycle**.
 It is not yet a self-service commercial organizer platform. Live payments are
-rejected by configuration and customer emails are local previews only.
+rejected by configuration and customer emails are local previews only. Individual
+signup can be tested locally; remote signup stays closed pending real email delivery.
 
 ## Users and ownership
 
-| User       | Current experience                                                                       | Boundary                                                                 |
-| ---------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Buyer      | Opens an event link, checks out without an account, accesses and recovers tickets        | Private access is tied to a checkout browser or valid recovery link      |
-| Organizer  | Creates and manages owned events, ticket categories, reports, refunds and cancellation   | Cannot access another organizer's events or buyer records                |
-| Gate staff | Opens assigned events, scans QR codes, searches admissions and checks guests in manually | Event-scoped access; no organizer financial reporting rights             |
-| Maintainer | Provisions identities and staff assignments, operates workers, investigates exceptions   | Trusted maintenance access, not a public platform-administration console |
+| User       | Current experience                                                                          | Boundary                                                                 |
+| ---------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Buyer      | Opens an event link, checks out without an account, accesses and recovers tickets           | Private access is tied to a checkout browser or valid recovery link      |
+| Organizer  | Creates and manages owned events, ticket categories, reports, refunds and cancellation      | Cannot access another organizer's events or buyer records                |
+| Gate staff | Opens assigned events, scans QR codes, searches admissions and checks guests in manually    | Event-scoped access; no organizer financial reporting rights             |
+| Applicant  | Registers locally, verifies email/MFA, submits a public profile and event plans             | Cannot manage events until a maintainer approves the application         |
+| Maintainer | Reviews organizer applications, provisions staff, operates workers, investigates exceptions | Trusted maintenance access, not a public platform-administration console |
 
 Organizer and staff accounts use passwords and mandatory authenticator MFA.
 Recovery codes are supported. Account security pages allow password changes and
 session revocation. Losing both the authenticator and recovery codes still needs a
 verified administrative recovery procedure; there is no public bypass/reset flow.
+
+[Organizer onboarding](organizer-onboarding.md) uses a maintainer command for
+approval, rejection and suspension, with reviewer identity/reason and session
+revocation. Applicants check decisions in their account. No identity-document uploads,
+reviewer dashboard, decision emails or online application editing are implemented.
 
 An organizer can own multiple events. Each event currently has one organizer owner;
 there is no shared organization workspace, co-owner invitation flow, finance role,
@@ -235,22 +242,23 @@ rehearsals, and production security review. No production deployment is claimed 
 
 The [2026-12-06 checkpoint](product-decisions.md) accepts public organizer signup
 with manual verification, individual accounts initially with a migration path to
-teams, and a flat per-ticket fee plus a percentage of ticket value. These remain
-planned behavior; they have not been implemented. The remaining choices are below.
+teams, and a flat per-ticket fee plus a percentage of ticket value. Signup and review
+are now implemented for local testing; production email, teams and fee collection
+remain unfinished. The remaining choices are below.
 
-| Decision                           | Current baseline                                                   | What needs choosing                                                                      |
-| ---------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| Initial customers and event types  | General-admission categories and group packages                    | Which organizers and event formats the reusable release should serve first               |
-| Organizer onboarding               | Maintainer-provisioned accounts                                    | Verification evidence, reviewer workflow and permissions before approval                 |
-| Ownership and teams                | One owner per event; event-scoped gate staff                       | Future team migration and ownership/history preservation; individual accounts first      |
-| Money flow                         | One test Paystack configuration                                    | Who receives funds, how organizers are settled, and who bears refunds/disputes           |
-| Pricing                            | No platform commission system; processing fees absorbed by default | Flat/percentage amounts, fee bearer, package-versus-admission basis and refund treatment |
-| Buyer journey                      | Direct event links and guest checkout                              | Whether discovery, buyer accounts, attendee names or custom registration are required    |
-| Ticket artifact and communications | Wallet, QR PNGs and local previews                                 | Full printable ticket design, email content, reminders and cancellation notices          |
-| Gate policies                      | Online single-use admission                                        | Entry windows, re-entry, fallback procedure and supported devices                        |
-| Discounts and free admission       | Promo codes/complimentary issuance deferred                        | Whether to include free registration, guest lists or promotions in the next release      |
-| Promoters                          | Not implemented                                                    | Whether attribution belongs in the initial reusable product or a later release           |
-| Launch operations                  | Local/test tooling and CI                                          | Hosting, support ownership, recovery targets and staged rollout criteria                 |
+| Decision                           | Current baseline                                                   | What needs choosing                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Initial customers and event types  | General-admission categories and group packages                    | Which organizers and event formats the reusable release should serve first                |
+| Organizer onboarding               | Local signup, verified email/MFA, maintainer review command        | Production mail, decision notifications, support/appeals, retention and review operations |
+| Ownership and teams                | One owner per event; event-scoped gate staff                       | Future team migration and ownership/history preservation; individual accounts first       |
+| Money flow                         | One test Paystack configuration                                    | Who receives funds, how organizers are settled, and who bears refunds/disputes            |
+| Pricing                            | No platform commission system; processing fees absorbed by default | Flat/percentage amounts, fee bearer, package-versus-admission basis and refund treatment  |
+| Buyer journey                      | Direct event links and guest checkout                              | Whether discovery, buyer accounts, attendee names or custom registration are required     |
+| Ticket artifact and communications | Wallet, QR PNGs and local previews                                 | Full printable ticket design, email content, reminders and cancellation notices           |
+| Gate policies                      | Online single-use admission                                        | Entry windows, re-entry, fallback procedure and supported devices                         |
+| Discounts and free admission       | Promo codes/complimentary issuance deferred                        | Whether to include free registration, guest lists or promotions in the next release       |
+| Promoters                          | Not implemented                                                    | Whether attribution belongs in the initial reusable product or a later release            |
+| Launch operations                  | Local/test tooling and CI                                          | Hosting, support ownership, recovery targets and staged rollout criteria                  |
 
 Preserve the existing security and financial invariants while refining these choices.
 A change in positioning should not trigger a rewrite of working inventory, payment

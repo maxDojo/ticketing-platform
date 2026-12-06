@@ -1,14 +1,16 @@
 # Product checkpoint — 2026-12-06
 
-These decisions refine the reusable product direction in PR #19. They describe the
-next product plan; this security checkpoint does not implement signup, approval,
-organization teams or fee collection.
+These decisions refine the reusable product direction in PR #19. The dependency
+security checkpoint is complete. The next onboarding checkpoint implements a
+local signup/review flow; teams and fee collection remain planned work.
 
 ## Accepted direction
 
 - **Public organizer signup with manual verification.** People can apply publicly;
   organizer approval is reviewed by a human. The next design must distinguish account
-  creation, email verification and approval to operate as an organizer.
+  creation, email verification and approval to operate as an organizer. The accepted
+  basic review collects name, verified email, public website/social profile and event
+  plans, with no identity-document uploads.
 - **Individual organizer accounts initially, with a path to organization teams.**
   Preserve event ownership and authorization boundaries and design a migration path
   for future shared ownership/membership. Do not introduce speculative roles, shared
@@ -22,8 +24,12 @@ TicketSquare platform charge. Promo codes and complimentary issuance remain defe
 
 ## Details to finalize before implementation
 
-1. Verification evidence, reviewer identity, approval/rejection/suspension states,
-   organizer notifications and what unapproved accounts may do.
+1. Production email delivery and decision notifications, review turnaround/support,
+   rejected-application appeals and retention. The initial implementation uses a
+   maintainer command with recorded reviewer identity and reason; unapproved users
+   can secure their own account and submit/check an application, but cannot manage
+   events. Pending applications can be approved/rejected; approved accounts can be
+   suspended and later restored. See [onboarding](organizer-onboarding.md).
 2. The individual-to-organization ownership migration, future membership model and
    audit/history preservation. Keep a single organizer owner in the current release.
 3. Flat fee amount, percentage, buyer-versus-organizer fee bearer, rounding, minimums
@@ -35,6 +41,7 @@ TicketSquare platform charge. Promo codes and complimentary issuance remain defe
 
 ## Checkpoint boundary
 
-Fix audited dependencies, validate the change and review before adding product
-features. Signup stays provisioned-only and payments stay test-only until their
-respective changes are explicitly implemented and verified.
+Security PR #20 and product-direction PR #19 have merged. The next checkpoint adds
+individual signup, email verification, MFA and manual approval with local private
+email previews. Remote signup stays closed pending real email, and payments stay
+test-only. Fee amounts, collection and settlement require their own review before code.

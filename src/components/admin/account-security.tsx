@@ -2,7 +2,13 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { AuthForm } from "./auth-form";
-export function AccountSecurity({ staff = false }: { staff?: boolean }) {
+export function AccountSecurity({
+  staff = false,
+  applicant = false,
+}: {
+  staff?: boolean;
+  applicant?: boolean;
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -79,7 +85,7 @@ export function AccountSecurity({ staff = false }: { staff?: boolean }) {
           Password changed. Previous sessions have been signed out. Verify your
           authenticator to continue in this browser.
         </p>
-        <AuthForm enrollment enabled staff={staff} />
+        <AuthForm enrollment enabled staff={staff} applicant={applicant} />
       </div>
     );
   return (
